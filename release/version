@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Tag a release with uplift, then write the new tag to $APP_VERSION_FILE (default
 # /tmp/workspace/release-version.txt) for release/package and release/deploy to
-# read. Leaves the file absent/empty when uplift did not create a new tag.
+# read. Leaves the file absent when a stale release is skipped or uplift does
+# not create a new tag.
 # shellcheck disable=SC2155
 
 set -eo pipefail
@@ -12,6 +13,27 @@ mkdir -p "$(dirname "$version_file")"
 rm -f "$version_file"
 
 readonly previous_version="$(git tag --points-at HEAD | sort -V | tail -1)"
+
+if [[ "${CIRCLE_BRANCH:-}" == "master" ]]; then
+  source_commit="$(git rev-parse --verify HEAD)"
+  if ! git fetch --no-tags --no-recurse-submodules origin refs/heads/master; then
+    printf 'Cannot release %s. Failed to fetch origin/master.\n' "$source_commit" >&2
+    exit 1
+  fi
+  master_commit="$(git rev-parse --verify 'FETCH_HEAD^{commit}')"
+
+  if [[ "$source_commit" != "$master_commit" ]]; then
+    if git merge-base --is-ancestor "$source_commit" "$master_commit"; then
+      printf 'Skipping stale release for %s. origin/master is at %s.\n' "$source_commit" "$master_commit"
+      exit 0
+    elif [[ $? == 1 ]]; then
+      printf 'Cannot release %s. The checkout is not an ancestor of origin/master (%s).\n' "$source_commit" "$master_commit" >&2
+    else
+      printf 'Cannot release %s. Failed to check ancestry against origin/master (%s).\n' "$source_commit" "$master_commit" >&2
+    fi
+    exit 1
+  fi
+fi
 
 uplift release --skip-changelog --config-dir /etc/uplift
 
