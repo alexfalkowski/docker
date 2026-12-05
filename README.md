@@ -146,6 +146,9 @@ The release image provides ordered helpers that share `APP_VERSION_FILE`
 (default: `/tmp/workspace/release-version.txt`):
 
 - `version` runs Uplift and, when it creates a new tag, writes it to the file.
+  On CircleCI `master` builds, it fetches `origin/master` before running Uplift.
+  A superseded checkout logs both commit SHAs and exits successfully with the
+  file absent. A fetch failure or a checkout outside that history fails the job.
 - `package` runs GoReleaser only when `./.goreleaser.yml` and a non-empty
   version file exist.
 - `deploy` runs only when `.cd` and the version file exist; it clones
