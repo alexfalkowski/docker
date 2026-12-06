@@ -18,6 +18,14 @@ asked. The maintainer releases root image changes in two stages.
 [Root Makefile](../../../root/Makefile) ·
 [Maintainer notes](../../../README.md#-maintainer-notes)
 
+## Automated release ordering
+
+The serialized CircleCI `version` job checks the current `origin/master` just
+before Uplift. If a newer commit is already on `master`, the job skips
+versioning and leaves the version file absent. A build can still become stale
+after this check. The shared `bin` helpers own the freshness checks before
+publishing platform images and manifests.
+
 ## Repository scanning
 
 The root `trivy-repo` target calls the shared `bin/build/sec/trivy-repo` helper
