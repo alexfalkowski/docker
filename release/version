@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Tag a release with uplift, then write the new tag to $APP_VERSION_FILE (default
-# /tmp/workspace/release-version.txt) for release/package and release/deploy to
-# read. Leaves the file absent when a stale release is skipped or uplift does
-# not create a new tag.
+# /tmp/workspace/release-version.txt) for release/package and the image
+# publication jobs. Leaves the file absent when a stale release is skipped or
+# uplift does not create a new tag.
 # shellcheck disable=SC2155
 
 set -eo pipefail

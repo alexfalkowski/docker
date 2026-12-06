@@ -142,8 +142,8 @@ installs.
 
 ### Release Helpers
 
-The release image provides ordered helpers that share `APP_VERSION_FILE`
-(default: `/tmp/workspace/release-version.txt`):
+`version` and `package` use `APP_VERSION_FILE`, which defaults to
+`/tmp/workspace/release-version.txt`.
 
 - `version` runs Uplift and, when it creates a new tag, writes it to the file.
   On CircleCI `master` builds, it fetches `origin/master` before running Uplift.
@@ -151,9 +151,18 @@ The release image provides ordered helpers that share `APP_VERSION_FILE`
   file absent. A fetch failure or a checkout outside that history fails the job.
 - `package` runs GoReleaser only when `./.goreleaser.yml` and a non-empty
   version file exist.
-- `deploy` runs only when `.cd` and the version file exist; it clones
-  `alexfalkowski/infraops`, bumps the matching image version, and invokes
-  `make ready` there.
+
+In CircleCI, persist the `.published` file from the manifest job. In the
+dependent job, attach the workspace and invoke `deploy` with `- run: deploy`.
+If `.cd` is absent from the working directory, `deploy` exits successfully.
+With `.cd` present, it reads `/tmp/workspace/release-version.txt.published`
+by default. A custom `APP_VERSION_FILE` selects its `.published` sibling, and
+an `APP_VERSION_FILE` ending in `.published` selects that exact path.
+
+A missing publication file fails the step and reports its path. An empty file
+skips deployment successfully. A populated file supplies the version for the
+matching image bump in `alexfalkowski/infraops`, where `deploy` invokes
+`make ready` to open the PR.
 
 > [!WARNING]
 > These helpers can create tags, publish releases, and open a version-bump PR.
