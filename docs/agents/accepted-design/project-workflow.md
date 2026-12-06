@@ -26,6 +26,12 @@ versioning and leaves the version file absent. A build can still become stale
 after this check. The shared `bin` helpers own the freshness checks before
 publishing platform images and manifests.
 
+The manifest job records whether publication occurred in the `.published`
+workspace file. `deploy` owns the publication check for repositories that opt
+in with `.cd`, so the deploy job can invoke it directly after attaching the
+workspace. It accepts an `APP_VERSION_FILE` that already ends in `.published`
+to support consumers that pass the publication path during rollout.
+
 ## Repository scanning
 
 The root `trivy-repo` target calls the shared `bin/build/sec/trivy-repo` helper

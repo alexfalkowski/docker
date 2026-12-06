@@ -1,26 +1,32 @@
 #!/usr/bin/env bash
-# Raise a version-bump PR against alexfalkowski/infraops for the version
-# release/version wrote to $APP_VERSION_FILE (default
-# /tmp/workspace/release-version.txt). No-op unless a `.cd` marker file exists
-# in the caller's working directory.
-# shellcheck disable=SC2155
+# Raise a version-bump PR against alexfalkowski/infraops after the manifest job
+# records a published version and the caller opts in with a `.cd` marker file.
 
 set -eo pipefail
 
-if [ -f ".cd" ]; then
-  readonly version_file="${APP_VERSION_FILE:-/tmp/workspace/release-version.txt}"
+[[ -f .cd ]] || exit 0
 
-  if [[ -f "$version_file" ]]; then
-    readonly name=$(basename "$PWD")
-    readonly version="$(cat "$version_file")"
-    readonly desc="https://github.com/alexfalkowski/$name/releases/tag/$version"
-
-    # Get the repo.
-    git clone --filter=blob:none git@github.com:alexfalkowski/infraops.git
-    (cd infraops && git submodule sync && git submodule update --init)
-
-    # Bump the version and raise a PR.
-    (cd infraops && make name="$name" new-release && bump -n "$name" -v "${version:1}" && make msg="upgraded to $version" desc="${desc}" ready)
-    rm -rf infraops
-  fi
+published_version_file="${APP_VERSION_FILE:-/tmp/workspace/release-version.txt.published}"
+if [[ "$published_version_file" != *.published ]]; then
+  published_version_file+=".published"
 fi
+readonly published_version_file
+
+if [[ ! -f "$published_version_file" ]]; then
+  printf 'Missing manifest publication result: %s\n' "$published_version_file" >&2
+  exit 1
+fi
+[[ -s "$published_version_file" ]] || exit 0
+
+version="$(cat -- "$published_version_file")"
+name="$(basename "$PWD")"
+readonly version name
+readonly desc="https://github.com/alexfalkowski/$name/releases/tag/$version"
+
+# Get the repo.
+git clone --filter=blob:none git@github.com:alexfalkowski/infraops.git
+(cd infraops && git submodule sync && git submodule update --init)
+
+# Bump the version and raise a PR.
+(cd infraops && make name="$name" new-release && bump -n "$name" -v "${version:1}" && make msg="upgraded to $version" desc="${desc}" ready)
+rm -rf infraops
