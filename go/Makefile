@@ -1,5 +1,5 @@
 IMAGE:=go
-VERSION:=5.28
+VERSION:=5.29
 
 include ../bin/build/make/help.mak
 include ../make/docker.mk

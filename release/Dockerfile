@@ -1,4 +1,4 @@
-FROM alexfalkowski/root:3.30
+FROM alexfalkowski/root:3.31
 
 USER root
 
