@@ -27,7 +27,7 @@ RUN apt-get update && apt-get install --no-install-recommends -y \
   libssh2-1t64 \
   libssl-dev \
   libyaml-dev \
-  linux-libc-dev=6.12.117-1 \
+  linux-libc-dev=6.12.121-1 \
   make \
   netcat-openbsd \
   openssh-client \
