@@ -1,5 +1,5 @@
 IMAGE:=docker
-VERSION:=3.46
+VERSION:=3.47
 
 include ../bin/build/make/help.mak
 include ../make/docker.mk
