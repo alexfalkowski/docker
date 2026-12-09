@@ -43,7 +43,7 @@ RUN groupadd --gid 3434 circleci \
   && echo "circleci ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/circleci \
   && chmod 0440 /etc/sudoers.d/circleci
 
-ENV GO_VERSION=1.27.4
+ENV GO_VERSION=1.27.5
 
 WORKDIR /usr/local/bin
 COPY scripts/install-image-tool /usr/local/bin/install-image-tool
