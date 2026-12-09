@@ -3,7 +3,7 @@ FROM alexfalkowski/root:3.32
 USER root
 WORKDIR /usr/local/bin
 
-ENV GO_LINT_VERSION=2.15.0
+ENV GO_LINT_VERSION=2.16.0
 
 COPY scripts/install-image-tool /usr/local/bin/install-image-tool
 COPY scripts/install-go-tool /usr/local/bin/install-go-tool
