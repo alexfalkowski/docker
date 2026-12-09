@@ -1,4 +1,4 @@
-FROM alexfalkowski/root:3.31
+FROM alexfalkowski/root:3.32
 
 USER root
 WORKDIR /usr/local/bin

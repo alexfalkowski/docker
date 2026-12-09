@@ -1,5 +1,5 @@
 IMAGE:=release
-VERSION:=8.63
+VERSION:=8.64
 
 include ../bin/build/make/help.mak
 include ../make/docker.mk
