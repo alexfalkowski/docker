@@ -17,7 +17,7 @@ image versions.
 | --- | --- | --- | --- |
 | `root/` | `alexfalkowski/root` | Shared Ruby, Go, Docker, build, and Git base for the other CI images. | `circleci` |
 | `docker/` | `alexfalkowski/docker` | Hadolint, ShellCheck, and Trivy tooling for Dockerfile and image work. | `root` |
-| `go/` | `alexfalkowski/go` | Go analysis, test, security, lint, and coverage tooling. | `circleci` |
+| `go/` | `alexfalkowski/go` | Go analysis, test, security, lint, and coverage tooling, plus Oxlint for JavaScript. | `circleci` |
 | `k8s/` | `alexfalkowski/k8s` | `kubectl`, Pulumi, `doctl`, Kubescape, kube-score, and Vegeta. | `circleci` |
 | `release/` | `alexfalkowski/release` | `gh`, GoReleaser, Uplift, and release helper commands. | `circleci` |
 | `ruby/` | `alexfalkowski/ruby` | Ruby CI tooling plus common Docker, Buf, and code-quality tools. | `circleci` |

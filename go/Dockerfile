@@ -20,7 +20,8 @@ RUN chmod +x /usr/local/bin/install-image-tool \
   && install-image-tool trivy 0.77.0 \
   && install-image-tool mkcert 1.4.4 \
   && install-image-tool codecov 11.3.2 \
-  && install-image-tool golangci-lint "$GO_LINT_VERSION"
+  && install-image-tool golangci-lint "$GO_LINT_VERSION" \
+  && install-image-tool oxlint 1.97.0
 
 USER circleci
 WORKDIR /home/circleci/
