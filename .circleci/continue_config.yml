@@ -58,7 +58,7 @@ executors:
       - image: alexfalkowski/docker:3.48
   release:
     docker:
-      - image: alexfalkowski/release:8.64
+      - image: alexfalkowski/release:8.66
   alpine:
     docker:
       - image: alpine:latest
