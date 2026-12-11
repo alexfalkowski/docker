@@ -1,0 +1,20 @@
+# shellcheck shell=bash
+
+version="$1"
+tag="oxlint_$(version_tag "$version")"
+arch="$(debian_arch)"
+
+case "$arch" in
+  amd64) target="x86_64-unknown-linux-gnu" ;;
+  arm64) target="aarch64-unknown-linux-gnu" ;;
+  *) unsupported_arch "$arch" ;;
+esac
+
+binary="oxlint-${target}"
+asset="${binary}.tar.gz"
+repository="oxc-project/oxc"
+
+download "https://github.com/${repository}/releases/download/${tag}/${asset}" "$asset"
+verify_github_asset_digest "$repository" "$tag" "$asset"
+tar -xzf "$asset" "$binary"
+install_binary "$binary" oxlint
