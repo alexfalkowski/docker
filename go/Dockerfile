@@ -37,5 +37,5 @@ RUN install-go-tool github.com/alexfalkowski/gocovmerge/v2 2.36.0 \
   && install-go-tool golang.org/x/tools/go/analysis/passes/fieldalignment/cmd/fieldalignment 0.51.0 \
   && install-go-tool github.com/dkorunic/betteralign/cmd/betteralign 0.15.2 \
   && install-go-tool github.com/boyter/scc/v4 4.1.0 \
-  && install-go-tool github.com/Zxilly/go-size-analyzer/cmd/gsa 1.14.1 \
+  && install-go-tool github.com/Zxilly/go-size-analyzer/cmd/gsa 1.15.0 \
   && clean-go
