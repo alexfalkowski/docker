@@ -208,6 +208,11 @@ Useful local endpoints:
 | Status | `http://127.0.0.1:15000`, debug `http://127.0.0.1:15001` |
 | Flipt | `http://127.0.0.1:8080`, `127.0.0.1:9000` |
 
+Before starting the stack with PostgreSQL 19, export any data you want to
+keep from the running PostgreSQL 18 instance. Restore the export into the new
+instance after starting it. For dump and restore instructions, see the
+[PostgreSQL upgrade guide](https://www.postgresql.org/docs/19/upgrading.html).
+
 Most compose services use disposable container-local storage. The LGTM stack
 persists Grafana, Prometheus, Loki, and Tempo data in the `lgtm_data` volume.
 It is intended for local development, demos, and testing; it does not provide a
