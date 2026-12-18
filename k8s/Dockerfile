@@ -21,4 +21,5 @@ WORKDIR /home/circleci/
 
 # Install go tools.
 RUN install-go-tool github.com/zegl/kube-score/cmd/kube-score 1.20.0 \
+  && install-go-tool github.com/alexfalkowski/infraops/v2/cmd/events 2.669.0 \
   && clean-go
