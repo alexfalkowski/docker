@@ -14,7 +14,7 @@ RUN chmod +x /usr/local/bin/install-image-tool \
   && install-image-tool doctl 2.18.0 \
   && install-image-tool kubectl 1.37.0 \
   && install-image-tool kubescape 4.0.17 \
-  && install-image-tool pulumi 3.280.0
+  && install-image-tool pulumi 3.281.0
 
 USER circleci
 WORKDIR /home/circleci/
