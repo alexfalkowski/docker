@@ -55,10 +55,10 @@ commands:
 executors:
   docker:
     docker:
-      - image: alexfalkowski/docker:3.49
+      - image: alexfalkowski/docker:3.50
   release:
     docker:
-      - image: alexfalkowski/release:8.67
+      - image: alexfalkowski/release:8.69
   alpine:
     docker:
       - image: alpine:latest
