@@ -32,31 +32,14 @@ services:
     cap_add:
       - IPC_LOCK
 
-  lgtm:
-    image: docker.io/grafana/otel-lgtm
-    restart: always
-    ports:
-      - 127.0.0.1:10000:3000
-      - 127.0.0.1:3100:3100
-      - 127.0.0.1:3200:3200
-      - 127.0.0.1:4317:4317
-      - 127.0.0.1:4318:4318
-      - 127.0.0.1:9090:9090
-    volumes:
-      - lgtm_data:/data
-      - ./prometheus/config.yml:/otel-lgtm/prometheus.yaml:ro
-
   status:
     image: docker.io/alexfalkowski/status
     command: server -config file:/etc/status/server.yaml
     restart: always
     ports:
       - "127.0.0.1:15000:8080"
-      - "127.0.0.1:15001:6060"
     volumes:
       - ./status:/etc/status
-    depends_on:
-      - lgtm
 
   flipt:
     image: docker.io/flipt/flipt
@@ -64,6 +47,3 @@ services:
     ports:
       - "127.0.0.1:8080:8080"
       - "127.0.0.1:9000:9000"
-
-volumes:
-  lgtm_data:

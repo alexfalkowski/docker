@@ -24,7 +24,7 @@ decisions in the relevant area file.
 - Images: `docker/`, `go/`, `k8s/`, `release/`, `root/`, `ruby/`.
 - Shared image targets: `make/docker.mk`; shared scripts: `scripts/`.
 - Shared install snippets: `scripts/install-image-tool.d/`; image-specific snippets: `<image>/scripts/install-image-tool.d/`.
-- Compose config: `compose.yml`, `grafana/`, `prometheus/`, `status/`.
+- Compose config: `compose.yml`, `status/`.
 - CI: `.circleci/`.
 
 ## Commands

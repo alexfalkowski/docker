@@ -20,8 +20,6 @@ workflows:
             .circleci/.* stack true
             Makefile stack true
             compose.yml stack true
-            grafana/.* stack true
-            prometheus/.* stack true
             status/.* stack true
 
             Makefile go true

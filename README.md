@@ -31,8 +31,7 @@ Useful paths:
 - `scripts/`: compose, lint, cleanup, and install helpers.
 - `scripts/install-image-tool.d/`: shared installer snippets.
 - `<image>/scripts/install-image-tool.d/`: image-specific installer snippets.
-- `compose.yml`, `grafana/`, `prometheus/`, `status/`: local
-  dependency and observability stack.
+- `compose.yml` and `status/` configure the local dependencies.
 
 ## ✅ Setup
 
@@ -171,15 +170,16 @@ matching image bump in `alexfalkowski/infraops`, where `deploy` invokes
 
 ## 🧱 Local Dependencies
 
-The compose stack is managed through `scripts/compose`, which prefers
-`podman compose` and falls back to `docker compose`.
+The Compose stack is managed through `scripts/compose`, which prefers `podman compose` and falls back to `docker compose`.
+
+Most services use disposable container storage. Export any data you need before running `make stop`, which removes the containers.
 
 ```sh
 make stack-config
 make pull-latest
 make start
 make start service=redis
-make restart service=lgtm
+make restart service=status
 make logs service=postgres
 make stop
 ```
@@ -188,9 +188,7 @@ make stop
 services to become ready. Check `make logs service=<name>` or the local
 endpoints before running dependent applications.
 
-Restart a running service after changing one of its bind-mounted configuration
-files. For example, run `make restart service=lgtm` after updating
-`prometheus/config.yml` so it reloads its scrape configuration.
+After editing [the Status configuration](status/server.yaml), run `make restart service=status` to reload it. Check `http://127.0.0.1:15000/status/readyz` for HTTP 200 and use `make logs service=status` to follow its text logs.
 
 Useful local endpoints:
 
@@ -200,43 +198,13 @@ Useful local endpoints:
 | Valkey/Redis | `redis://127.0.0.1:6379` |
 | AWS emulator | `http://127.0.0.1:4566` |
 | Vault | `http://127.0.0.1:8200` |
-| Prometheus | `http://127.0.0.1:9090` |
-| Loki | `http://127.0.0.1:3100` |
-| Tempo | `http://127.0.0.1:3200` |
-| LGTM OpenTelemetry Collector | gRPC `127.0.0.1:4317`, HTTP `127.0.0.1:4318` |
-| Grafana | `http://127.0.0.1:10000` |
-| Status | `http://127.0.0.1:15000`, debug `http://127.0.0.1:15001` |
+| Status | `http://127.0.0.1:15000/v1/status/200` |
 | Flipt | `http://127.0.0.1:8080`, `127.0.0.1:9000` |
 
 Before starting the stack with PostgreSQL 19, export any data you want to
 keep from the running PostgreSQL 18 instance. Restore the export into the new
 instance after starting it. For dump and restore instructions, see the
 [PostgreSQL upgrade guide](https://www.postgresql.org/docs/19/upgrading.html).
-
-Most compose services use disposable container-local storage. The LGTM stack
-persists Grafana, Prometheus, Loki, and Tempo data in the `lgtm_data` volume.
-It is intended for local development, demos, and testing; it does not provide a
-Mimir endpoint. This intentional internal-only migration does not import the
-previous `prometheus_data` volume. Keep that volume until its historical metrics
-are no longer needed, then remove it with your container runtime.
-
-External applications should send telemetry to the OpenTelemetry Collector
-bundled with LGTM:
-
-```sh
-OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf \
-OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318 \
-<app command>
-```
-
-Use `127.0.0.1:4317` for OTLP/gRPC clients. For exact services, ports, images,
-and dashboards, read `compose.yml`, `grafana/`, and `prometheus/config.yml`.
-Status sends its metrics and traces to LGTM over OTLP; Prometheus does not
-scrape Status directly.
-
-LGTM provisions the Grafana Prometheus, Loki, Tempo, and Pyroscope data sources
-automatically. To use an included dashboard, open the Grafana endpoint and
-import a dashboard JSON file from `grafana/`.
 
 ## 🧹 Cleanup
 
@@ -259,8 +227,4 @@ CircleCI config changes, and runs `make sync push`. On `master`, CI publishes
 platform images and manifests only for images whose version-bearing `Makefile`
 changed, using the CircleCI `docker` context.
 
-Stack-only changes to `compose.yml`, `grafana/`, `prometheus/`, or `status/`
-are outside the image path filters, but still trigger the `stack`
-path filter, which runs `make stack-config` in CI. That only validates the
-compose config syntax, so also validate stack changes locally with
-`make start`, `make logs service=<name>`, and the relevant endpoints.
+Changes limited to `compose.yml` or `status/` trigger the `stack` path filter and skip image builds. CI runs `make stack-config` to validate the Compose configuration. Also check the running services locally with `make start`, `make logs service=<name>`, and the relevant endpoints.
