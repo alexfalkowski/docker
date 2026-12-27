@@ -10,5 +10,4 @@ file.
 
 - [Images](accepted-design/images.md) covers mutable base image tags and
   runtime privileges.
-- [Project workflow](accepted-design/project-workflow.md) covers image version
-  ownership, the staged root image release, and repository scanning.
+- [Project workflow](accepted-design/project-workflow.md) covers image version ownership, the staged root image release, repository scanning, and local dependencies.

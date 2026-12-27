@@ -40,3 +40,9 @@ directly. Preserve this wiring when changing the root Makefile. Keep the
 
 [Root Makefile](../../../Makefile) ·
 [CircleCI workflow](../../../.circleci/continue_config.yml)
+
+## Local dependencies
+
+Run observability tools separately when needed to keep the local Compose stack's memory use low. Status writes text logs and starts without a telemetry receiver.
+
+[Compose services](../../../compose.yml) · [Status configuration](../../../status/server.yaml)
