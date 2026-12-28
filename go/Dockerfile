@@ -21,7 +21,7 @@ RUN chmod +x /usr/local/bin/install-image-tool \
   && install-image-tool mkcert 1.4.4 \
   && install-image-tool codecov 11.4.0 \
   && install-image-tool golangci-lint "$GO_LINT_VERSION" \
-  && install-image-tool oxlint 1.98.0
+  && install-image-tool oxlint 1.100.0
 
 USER circleci
 WORKDIR /home/circleci/
