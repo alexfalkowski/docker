@@ -1,5 +1,5 @@
 IMAGE:=k8s
-VERSION:=5.30
+VERSION:=5.31
 
 include ../bin/build/make/help.mak
 include ../make/docker.mk
