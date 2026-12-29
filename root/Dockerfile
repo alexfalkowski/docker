@@ -1,4 +1,4 @@
-FROM ruby:4.0.10-slim-trixie
+FROM ruby:4.1.0-slim-trixie
 
 USER root
 
@@ -53,8 +53,8 @@ RUN chmod +x /usr/local/bin/install-image-tool \
   && install-image-tool duckdb 2.0.1
 
 # Install gems, https://rubygems.org/gems/rubygems-update.
-RUN gem update --system 4.1.0 \
-  && gem install bundler -v 4.1.0 \
+RUN gem update --system 4.1.4 \
+  && gem install bundler -v 4.1.4 \
   && gem install executable-hooks -v 1.7.1
 
 USER circleci
