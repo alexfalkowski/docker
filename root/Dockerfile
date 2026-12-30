@@ -1,4 +1,4 @@
-FROM ruby:4.1.0-slim-trixie
+FROM ruby:4.0.10-slim-trixie
 
 USER root
 
